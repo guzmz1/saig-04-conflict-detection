@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import os
 import platform
+import sqlite3
 import time
 from datetime import datetime
 from pathlib import Path
@@ -35,8 +36,24 @@ DATASET_DIR = BASE_DIR / "dataset"
 RESULTS_DIR = BASE_DIR / "results"
 STATIC_DIR = BASE_DIR / "static"
 REVIEW_LOG_PATH = RESULTS_DIR / "review_log.json"
+DB_PATH = RESULTS_DIR / "saig04_reviews.db"
 
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def _init_sqlite() -> None:
+    with sqlite3.connect(DB_PATH, timeout=15) as con:
+        con.execute("PRAGMA journal_mode=WAL")
+        con.execute(
+            """CREATE TABLE IF NOT EXISTS review_records(
+                item_id TEXT PRIMARY KEY,
+                payload TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )"""
+        )
+
+
+_init_sqlite()
 
 app = FastAPI(title="公共安全视觉AI #04 — 激烈肢体冲突提示与人工复核系统")
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
@@ -53,16 +70,35 @@ def get_engine() -> ConflictPromptEngine:
 
 
 def _load_review_log() -> List[Dict[str, Any]]:
+    try:
+        with sqlite3.connect(DB_PATH, timeout=15) as con:
+            rows = con.execute("SELECT payload FROM review_records ORDER BY rowid ASC").fetchall()
+            if rows:
+                return [json.loads(r[0]) for r in rows]
+    except Exception:
+        pass
     if REVIEW_LOG_PATH.exists():
         try:
             with open(REVIEW_LOG_PATH, "r", encoding="utf-8") as f:
-                return json.load(f)
+                items = json.load(f)
+            if items:
+                _save_review_log(items)
+            return items
         except Exception:
             return []
     return []
 
 
 def _save_review_log(items: List[Dict[str, Any]]) -> None:
+    now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with sqlite3.connect(DB_PATH, timeout=15) as con:
+        con.execute("DELETE FROM review_records")
+        for idx, it in enumerate(items):
+            iid = str(it.get("item_id") or it.get("id") or f"item-{idx}")
+            con.execute(
+                "INSERT OR REPLACE INTO review_records(item_id, payload, updated_at) VALUES(?,?,?)",
+                (iid, json.dumps(it, ensure_ascii=False), now),
+            )
     with open(REVIEW_LOG_PATH, "w", encoding="utf-8") as f:
         json.dump(items, f, ensure_ascii=False, indent=2)
 

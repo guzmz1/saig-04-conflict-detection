@@ -19,6 +19,34 @@
     --ok-bg: rgba(34, 197, 94, 0.14);
     --danger: #ef4444;
   }
+  html[data-theme="light"] {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface2: #f8fafc;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+  }
+  html[data-theme="light"] header {
+    background: linear-gradient(90deg, #e2e8f0 0%, #dbeafe 100%);
+  }
+  html[data-theme="light"] .badge {
+    background: #ffffff;
+    color: #334155;
+  }
+  html[data-theme="light"] .compliance-bar {
+    color: #9a3412;
+  }
+  #themeToggleBtn {
+    cursor: pointer;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
@@ -255,8 +283,14 @@
     <span class="badge green">● 100% 本地离线运行</span>
     <span class="badge blue">零人脸识别 · 零身份比对</span>
     <span class="badge" id="device-badge">硬件加载中...</span>
+    <button id="themeToggleBtn" type="button" onclick="toggleTheme04()" title="切换明暗主题">☀ 浅色</button>
   </div>
 </header>
+<script>
+function applyTheme04(t){document.documentElement.dataset.theme=t;const b=document.getElementById('themeToggleBtn');if(b)b.textContent=t==='light'?'☾ 深色':'☀ 浅色';}
+function toggleTheme04(){const n=document.documentElement.dataset.theme==='light'?'dark':'light';localStorage.setItem('saig04_theme',n);applyTheme04(n);}
+applyTheme04(localStorage.getItem('saig04_theme')||'dark');
+</script>
 
 <div class="compliance-bar">
   <span>⚠ <strong>红线合规声明：</strong>所有识别结果仅作“疑似冲突提示”进入人工复核，系统不自动定性、不自动处置；不做人脸识别/身份比对；图片不上传任何云端接口。</span>
