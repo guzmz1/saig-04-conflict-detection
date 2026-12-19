@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>#04 打架斗殴（激烈肢体冲突）识别与人工复核提示系统</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface2: #1e293b;
+    --border: #2c3a52;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --warn: #f97316;
+    --warn-bg: rgba(249, 115, 22, 0.14);
+    --ok: #22c55e;
+    --ok-bg: rgba(34, 197, 94, 0.14);
+    --danger: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(90deg, #0f172a 0%, #172554 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .brand h1 { font-size: 19px; font-weight: 700; letter-spacing: 0.5px; }
+  .brand p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    font-size: 12px; padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--border); background: rgba(15, 23, 42, 0.8);
+    color: #cbd5e1;
+  }
+  .badge.green { border-color: #166534; background: var(--ok-bg); color: #86efac; }
+  .badge.blue { border-color: #0369a1; background: rgba(56, 189, 248, 0.12); color: #7dd3fc; }
+
+  .compliance-bar {
+    background: rgba(249, 115, 22, 0.10);
+    border-bottom: 1px solid rgba(249, 115, 22, 0.35);
+    padding: 8px 24px;
+    font-size: 12.5px;
+    color: #fed7aa;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  nav.tabs {
+    display: flex;
+    gap: 4px;
+    padding: 12px 24px 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  nav.tabs button {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  nav.tabs button:hover { color: var(--text); }
+  nav.tabs button.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  main { max-width: 1440px; margin: 0 auto; padding: 20px 24px 48px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; }
+  @media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .card h2 { font-size: 15px; margin-bottom: 12px; color: #e2e8f0; display: flex; align-items: center; justify-content: space-between; }
+
+  .dropzone {
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+    padding: 26px 16px;
+    text-align: center;
+    cursor: pointer;
+    background: rgba(30, 41, 59, 0.45);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .dropzone:hover, .dropzone.dragover {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.08);
+  }
+  .dropzone p { font-size: 14px; color: #cbd5e1; }
+  .dropzone small { color: var(--muted); font-size: 12px; display: block; margin-top: 4px; }
+
+  .controls-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; margin-top: 12px; flex-wrap: wrap;
+  }
+  label.toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #cbd5e1; cursor: pointer; }
+
+  .btn {
+    background: #0284c7; color: #fff; border: none; border-radius: 6px;
+    padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn:hover { background: #0369a1; }
+  .btn.secondary { background: var(--surface2); border: 1px solid var(--border); color: #e2e8f0; }
+  .btn.secondary:hover { border-color: var(--accent); }
+  .btn.warn { background: #c2410c; }
+  .btn.warn:hover { background: #9a3412; }
+  .btn.ok { background: #15803d; }
+  .btn.ok:hover { background: #166534; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .preview-box {
+    margin-top: 14px;
+    background: #050810;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    min-height: 320px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .preview-box img { max-width: 100%; max-height: 480px; display: block; }
+  .placeholder { color: var(--muted); font-size: 13px; }
+
+  .status-banner {
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+  }
+  .status-banner.alert {
+    background: var(--warn-bg);
+    border-color: var(--warn);
+    color: #ffedd5;
+  }
+  .status-banner.safe {
+    background: var(--ok-bg);
+    border-color: var(--ok);
+    color: #dcfce7;
+  }
+  .status-banner .title { font-size: 17px; font-weight: 700; }
+  .status-banner .sub { font-size: 12.5px; margin-top: 4px; opacity: 0.92; }
+
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px;
+  }
+  .kpi {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px;
+  }
+  .kpi .k { font-size: 11px; color: var(--muted); }
+  .kpi .v { font-size: 18px; font-weight: 700; margin-top: 2px; color: var(--accent); }
+  .kpi .v.warn { color: var(--warn); }
+  .kpi .v.ok { color: var(--ok); }
+
+  .prob-row { margin-bottom: 9px; }
+  .prob-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 3px; }
+  .prob-bar-bg { background: #0f172a; border-radius: 4px; height: 9px; overflow: hidden; border: 1px solid #1e293b; }
+  .prob-bar { height: 100%; background: var(--accent); transition: width 0.25s; }
+  .prob-bar.conflict { background: var(--warn); }
+
+  .sample-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .sample-pill {
+    font-size: 12px; padding: 5px 10px; border-radius: 6px;
+    background: var(--surface2); border: 1px solid var(--border);
+    color: #cbd5e1; cursor: pointer;
+  }
+  .sample-pill:hover { border-color: var(--accent); color: #fff; }
+  .sample-pill.conflict { border-color: rgba(249, 115, 22, 0.5); }
+
+  /* 5+1+5 Snapshot Strip */
+  .seq-event {
+    border: 1px solid var(--warn);
+    background: rgba(249, 115, 22, 0.05);
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 16px;
+  }
+  .snap-section-title {
+    font-size: 13px; font-weight: 700; color: #cbd5e1;
+    margin: 12px 0 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .snap-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px;
+  }
+  .snap-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; overflow: hidden;
+  }
+  .snap-card.trigger { border: 2px solid var(--warn); }
+  .snap-card img { width: 100%; height: 120px; object-fit: cover; display: block; }
+  .snap-card .meta { padding: 6px 8px; font-size: 11.5px; color: #cbd5e1; display: flex; justify-content: space-between; }
+
+  .timeline-strip {
+    display: flex; gap: 8px; overflow-x: auto; padding: 10px 0;
+  }
+  .tl-item {
+    min-width: 128px; background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 6px; overflow: hidden; flex-shrink: 0;
+  }
+  .tl-item.triggered { border: 2px solid var(--warn); }
+  .tl-item img { width: 128px; height: 82px; object-fit: cover; display: block; }
+  .tl-item .cap { padding: 4px 6px; font-size: 11px; text-align: center; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; background: var(--surface2); }
+
+  .review-card {
+    display: grid; grid-template-columns: 160px 1fr auto; gap: 16px;
+    align-items: center; padding: 14px; border: 1px solid var(--border);
+    border-radius: 8px; background: var(--surface2); margin-bottom: 12px;
+  }
+  .review-card img { width: 160px; height: 105px; object-fit: cover; border-radius: 6px; }
+  .review-actions { display: flex; flex-direction: column; gap: 6px; min-width: 190px; }
+  .review-actions input {
+    background: #0f172a; border: 1px solid var(--border); color: #fff;
+    padding: 6px 8px; border-radius: 5px; font-size: 12px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>公共安全视觉 AI #04 · 激烈肢体冲突提示与人工复核系统</h1>
+    <p>双流离线视觉引擎（YOLO11n-pose 多人姿态交互 + OpenCLIP ViT-B-32 语义场景辨别）</p>
+  </div>
+  <div class="badges">
+    <span class="badge green">● 100% 本地离线运行</span>
+    <span class="badge blue">零人脸识别 · 零身份比对</span>
+    <span class="badge" id="device-badge">硬件加载中...</span>
+  </div>
+</header>
+
+<div class="compliance-bar">
+  <span>⚠ <strong>红线合规声明：</strong>所有识别结果仅作“疑似冲突提示”进入人工复核，系统不自动定性、不自动处置；不做人脸识别/身份比对；图片不上传任何云端接口。</span>
+  <span id="latency-badge">目标：单张 ≤ 1000ms | 冲突召回 ≥ 80% | 误报 ≤ 10%</span>
+</div>
+
+<nav class="tabs">
+  <button class="active" data-tab="single">1. 单图即时测试（现场换图测）</button>
+  <button data-tab="sequence">2. 序列抓拍与前后各 5 张（5+1+5）</button>
+  <button data-tab="review">3. 人工复核队列 <span id="pending-count"></span></button>
+  <button data-tab="eval">4. 自测准确率与合规说明</button>
+</nav>
+
+<main>
+  <!-- TAB 1: SINGLE IMAGE -->
+  <section id="tab-single" class="tab-panel active">
+    <div class="grid-2">
+      <div class="card">
+        <h2>
+          <span>上传任意图片（导师现场换图测试）</span>
+          <label class="toggle"><input type="checkbox" id="single-blur" checked /> 头部隐私脱敏模糊</label>
+        </h2>
+        <div class="dropzone" id="single-drop">
+          <p><strong>点击选择图片</strong> 或直接拖拽 JPG / PNG 图片到此处</p>
+          <small>100% 本地内存离线分析，不上传云端 · 单张处理耗时通常 &lt; 200ms</small>
+          <input type="file" id="single-input" accept="image/*" style="display:none" />
+        </div>
+
+        <div style="margin-top:12px;">
+          <div style="font-size:12px; color:var(--muted);">或一键测试内置公开合规样本（Wikimedia Commons 开源许可）：</div>
+          <div class="sample-pills" id="sample-pills"></div>
+        </div>
+
+        <div class="preview-box" id="single-preview">
+          <span class="placeholder">上传图片或点击上方样本即可实时查看姿态骨骼与冲突提示结果</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>分析结果与可解释性指标</h2>
+        <div id="single-result-area">
+          <div class="placeholder" style="padding:40px 0; text-align:center;">等待输入图片...</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: SEQUENCE 5+1+5 -->
+  <section id="tab-sequence" class="tab-panel">
+    <div class="card">
+      <h2>
+        <span>连拍序列监测 · 自动打包“前 5 张 + 触发帧 + 后 5 张”抓拍图</span>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <label class="toggle"><input type="checkbox" id="seq-blur" checked /> 头部隐私脱敏</label>
+          <button class="btn" id="btn-demo-seq">一键运行内置 15 帧演示序列</button>
+          <button class="btn secondary" id="btn-upload-seq">上传本地多图序列</button>
+          <input type="file" id="seq-input" accept="image/*" multiple style="display:none" />
+        </div>
+      </h2>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">
+        按文件名顺序逐帧离线检测；当触发“疑似激烈肢体冲突提示（T0）”时，自动截取并拼接前 5 帧（T-5 ~ T-1）、触发帧（T0）与后 5 帧（T+1 ~ T+5）共 11 张抓拍证据图，送入人工复核队列。
+      </p>
+      <div id="seq-output">
+        <div class="placeholder" style="padding:36px 0; text-align:center;">点击右上角「一键运行内置 15 帧演示序列」或上传本地多张图片进行测试</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: HUMAN REVIEW QUEUE -->
+  <section id="tab-review" class="tab-panel">
+    <div class="card">
+      <h2>
+        <span>人工复核队列（Human-in-the-Loop）</span>
+        <button class="btn secondary" onclick="loadReviewQueue()">刷新队列</button>
+      </h2>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+        所有算法触发的“疑似冲突提示”必须经由人工值守员复核定性，系统绝不自动定性或自动处置。复核记录本地持久化保存于 <code>results/review_log.json</code>。
+      </p>
+      <div id="review-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: EVAL & COMPLIANCE -->
+  <section id="tab-eval" class="tab-panel">
+    <div class="card">
+      <h2>自测准确率报告与模型许可证清单</h2>
+      <div id="eval-area"><div class="placeholder">正在加载自测报告...</div></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+
+// Tab switching
+document.querySelectorAll('nav.tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    $('#tab-' + btn.dataset.tab).classList.add('active');
+    if (btn.dataset.tab === 'review') loadReviewQueue();
+    if (btn.dataset.tab === 'eval') loadEvalReport();
+  });
+});
+
+// Load health + demo samples
+async function init() {
+  try {
+    const h = await (await fetch('/api/health')).json();
+    $('#device-badge').textContent = '运行设备：' + h.device;
+  } catch (e) {}
+
+  try {
+    const s = await (await fetch('/api/demo/samples')).json();
+    const wrap = $('#sample-pills');
+    const labels = {
+      conflict: '激烈冲突',
+      playful: '打闹',
+      hugging: '拥抱',
+      dancing: '跳舞',
+      performance: '表演',
+      normal: '正常'
+    };
+    Object.entries(s.categories || {}).forEach(([cat, list]) => {
+      list.slice(0, 2).forEach((item, idx) => {
+        const b = document.createElement('button');
+        b.className = 'sample-pill' + (cat === 'conflict' ? ' conflict' : '');
+        b.textContent = `${labels[cat] || cat} #${idx + 1}`;
+        b.onclick = () => runSample(item.rel_path);
+        wrap.appendChild(b);
+      });
+    });
+  } catch (e) {}
+  loadReviewQueue();
+}
+
+// Single image upload & drag-drop
+const drop = $('#single-drop');
+const singleInput = $('#single-input');
+drop.onclick = () => singleInput.click();
+drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('dragover'); };
+drop.ondragleave = () => drop.classList.remove('dragover');
+drop.ondrop = (e) => {
+  e.preventDefault(); drop.classList.remove('dragover');
+  if (e.dataTransfer.files.length) uploadSingle(e.dataTransfer.files[0]);
+};
+singleInput.onchange = () => { if (singleInput.files.length) uploadSingle(singleInput.files[0]); };
+
+async function uploadSingle(file) {
+  $('#single-result-area').innerHTML = '<div class="placeholder" style="padding:30px 0;text-align:center;">正在本地离线推理...</div>';
+  const fd = new FormData();
+  fd.append('file', file);
+  fd.append('privacy_blur', $('#single-blur').checked ? 'true' : 'false');
+  const res = await fetch('/api/analyze/single', { method: 'POST', body: fd });
+  const data = await res.json();
+  renderSingleResult(data);
+  loadReviewQueue();
+}
+
+async function runSample(relPath) {
+  $('#single-result-area').innerHTML = '<div class="placeholder" style="padding:30px 0;text-align:center;">正在本地离线推理...</div>';
+  const fd = new FormData();
+  fd.append('rel_path', relPath);
+  fd.append('privacy_blur', $('#single-blur').checked ? 'true' : 'false');
+  const res = await fetch('/api/analyze/sample', { method: 'POST', body: fd });
+  const data = await res.json();
+  renderSingleResult(data);
+}
+
+function renderSingleResult(d) {
+  if (d.annotated_image_b64) {
+    $('#single-preview').innerHTML = `<img src="${d.annotated_image_b64}" alt="annotated" />`;
+  }
+  const cls = d.is_conflict_prompt ? 'alert' : 'safe';
+  const probOrder = [
+    ['conflict', '激烈肢体冲突'],
+    ['playful', '打闹嬉戏（非冲突）'],
+    ['hugging', '拥抱问候（非冲突）'],
+    ['dancing', '跳舞排练（非冲突）'],
+    ['performance', '舞台/武术表演（非冲突）'],
+    ['normal', '正常活动（非冲突）']
+  ];
+  const probsHtml = probOrder.map(([k, label]) => {
+    const val = (d.semantic_probs?.[k] || 0) * 100;
+    return `
+      <div class="prob-row">
+        <div class="prob-head"><span>${label}</span><span>${val.toFixed(1)}%</span></div>
+        <div class="prob-bar-bg"><div class="prob-bar ${k === 'conflict' ? 'conflict' : ''}" style="width:${Math.min(100, val).toFixed(1)}%"></div></div>
+      </div>`;
+  }).join('');
+
+  $('#single-result-area').innerHTML = `
+    <div class="status-banner ${cls}">
+      <div class="title">${d.is_conflict_prompt ? '⚠ ' : '✓ '}${d.prompt_label}</div>
+      <div class="sub">${d.reason}</div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="k">综合冲突风险分</div><div class="v ${d.is_conflict_prompt ? 'warn' : 'ok'}">${(d.risk_score * 100).toFixed(1)}%</div></div>
+      <div class="kpi"><div class="k">单图处理耗时</div><div class="v ${d.total_ms <= 1000 ? 'ok' : 'warn'}">${d.total_ms.toFixed(0)} ms</div></div>
+      <div class="kpi"><div class="k">检测人数 / 近距对</div><div class="v">${d.person_count} / ${d.close_pair_count}</div></div>
+      <div class="kpi"><div class="k">姿态交互强度</div><div class="v">${(d.pose_intensity_score * 100).toFixed(0)}%</div></div>
+    </div>
+    <h3 style="font-size:13.5px; color:#cbd5e1; margin-bottom:8px;">六类行为语义辨别概率（全局+交互局部双视角）</h3>
+    ${probsHtml}
+    <div style="margin-top:12px; font-size:12px; color:var(--muted); background:var(--surface2); padding:10px; border-radius:6px;">
+      <div>耗时拆解：姿态估计 ${d.pose_ms} ms + 语义辨别 ${d.semantic_ms} ms = <strong>${d.total_ms} ms</strong>（目标 ≤ 1000 ms）</div>
+      <div>空间指标：最大框重叠 IoU=${d.max_pair_iou} · 最近归一化距离=${d.min_norm_dist} · 肢体侵入分=${d.limb_intrusion_score}</div>
+      <div style="margin-top:6px; color:#fed7aa;">${d.compliance_notice}</div>
+    </div>
+  `;
+}
+
+// Sequence 5+1+5
+$('#btn-demo-seq').onclick = async () => {
+  $('#seq-output').innerHTML = '<div class="placeholder" style="padding:30px 0;text-align:center;">正在逐帧离线分析 15 帧演示序列并生成前后各 5 张抓拍包...</div>';
+  const fd = new FormData();
+  fd.append('privacy_blur', $('#seq-blur').checked ? 'true' : 'false');
+  const res = await fetch('/api/demo/sequence', { method: 'POST', body: fd });
+  const data = await res.json();
+  renderSequenceResult(data);
+  loadReviewQueue();
+};
+
+$('#btn-upload-seq').onclick = () => $('#seq-input').click();
+$('#seq-input').onchange = async () => {
+  const files = $('#seq-input').files;
+  if (!files.length) return;
+  $('#seq-output').innerHTML = `<div class="placeholder" style="padding:30px 0;text-align:center;">正在逐帧离线分析 ${files.length} 张上传图片...</div>`;
+  const fd = new FormData();
+  for (const f of files) fd.append('files', f);
+  fd.append('privacy_blur', $('#seq-blur').checked ? 'true' : 'false');
+  const res = await fetch('/api/analyze/sequence', { method: 'POST', body: fd });
+  const data = await res.json();
+  renderSequenceResult(data);
+  loadReviewQueue();
+};
+
+function renderSequenceResult(d) {
+  const timelineHtml = (d.frames || []).map(f => `
+    <div class="tl-item ${f.is_conflict_prompt ? 'triggered' : ''}">
+      <img src="${f.thumb_b64}" />
+      <div class="cap">${f.filename}<br><span style="color:${f.is_conflict_prompt ? 'var(--warn)' : 'var(--ok)'}">${f.is_conflict_prompt ? '⚠ 提示' : '正常'} (${(f.risk_score*100).toFixed(0)}%)</span></div>
+    </div>
+  `).join('');
+
+  const eventsHtml = (d.events || []).length === 0
+    ? '<div class="status-banner safe" style="margin-top:14px;"><div class="title">✓ 本序列未触发疑似冲突提示</div></div>'
+    : d.events.map(ev => `
+      <div class="seq-event">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="color:var(--warn); font-size:15px;">⚠ 提示事件 ${ev.event_id} · 待人工复核</strong>
+            <span style="font-size:12.5px; color:#cbd5e1; margin-left:8px;">
+              触发帧：${ev.trigger_frame.filename}（风险分 ${(ev.trigger_frame.risk_score*100).toFixed(1)}%） · 已打包 <strong>前 ${ev.before_count} 张 + 触发帧 1 张 + 后 ${ev.after_count} 张 = 共 ${ev.total_snapshots} 张抓拍图</strong>
+            </span>
+          </div>
+          <a class="btn secondary" download="${ev.event_id}_5plus1plus5.jpg" href="${ev.strip_image_b64}">导出 5+1+5 抓拍拼图</a>
+        </div>
+
+        <div class="snap-section-title">◀ 触发前 5 张抓拍图（T-5 ~ T-1）</div>
+        <div class="snap-grid">
+          ${ev.before_frames.map(f => `
+            <div class="snap-card">
+              <img src="${f.image_b64}" />
+              <div class="meta"><strong>${f.offset}</strong><span>${f.filename} (${(f.risk_score*100).toFixed(0)}%)</span></div>
+            </div>`).join('')}
+        </div>
+
+        <div class="snap-section-title" style="color:var(--warn);">● 触发关键帧（T0 · 疑似激烈肢体冲突提示）</div>
+        <div style="display:grid; grid-template-columns:340px 1fr; gap:14px; align-items:center;">
+          <div class="snap-card trigger">
+            <img src="${ev.trigger_frame.image_b64}" style="height:210px;" />
+            <div class="meta"><strong style="color:var(--warn);">${ev.trigger_frame.offset}</strong><span>${ev.trigger_frame.filename}</span></div>
+          </div>
+          <div style="font-size:13px; color:#e2e8f0;">
+            <p style="margin-bottom:8px;"><strong>提示依据：</strong>${ev.trigger_frame.reason}</p>
+            <p style="color:#fed7aa; font-size:12px;">${ev.compliance_notice}</p>
+          </div>
+        </div>
+
+        <div class="snap-section-title">▶ 触发后 5 张抓拍图（T+1 ~ T+5）</div>
+        <div class="snap-grid">
+          ${ev.after_frames.map(f => `
+            <div class="snap-card">
+              <img src="${f.image_b64}" />
+              <div class="meta"><strong>${f.offset}</strong><span>${f.filename} (${(f.risk_score*100).toFixed(0)}%)</span></div>
+            </div>`).join('')}
+        </div>
+      </div>
+    `).join('');
+
+  $('#seq-output').innerHTML = `
+    <div class="kpi-grid" style="margin-top:12px;">
+      <div class="kpi"><div class="k">总帧数</div><div class="v">${d.total_frames}</div></div>
+      <div class="kpi"><div class="k">触发提示帧数</div><div class="v warn">${d.triggered_frame_count}</div></div>
+      <div class="kpi"><div class="k">聚合提示事件</div><div class="v warn">${d.event_count}</div></div>
+      <div class="kpi"><div class="k">平均单帧耗时</div><div class="v ok">${d.avg_ms_per_frame} ms</div></div>
+    </div>
+    <div style="font-size:12.5px; color:var(--muted);">序列全景时间轴：</div>
+    <div class="timeline-strip">${timelineHtml}</div>
+    ${eventsHtml}
+  `;
+}
+
+// Human Review Queue
+async function loadReviewQueue() {
+  try {
+    const res = await (await fetch('/api/review/queue')).json();
+    const items = res.items || [];
+    const pending = items.filter(i => i.status === 'PENDING_HUMAN_REVIEW').length;
+    $('#pending-count').textContent = pending > 0 ? `(${pending} 待复核)` : '';
+
+    if (!items.length) {
+      $('#review-list').innerHTML = '<div class="placeholder" style="padding:30px 0;text-align:center;">暂无待复核提示事件</div>';
+      return;
+    }
+
+    const decisionLabels = {
+      CONFIRMED_CONFLICT: '人工确认：确为激烈肢体冲突（需人工劝阻/处置）',
+      FALSE_POSITIVE_PLAYFUL: '人工排除：非冲突（打闹嬉戏）',
+      FALSE_POSITIVE_HUG: '人工排除：非冲突（拥抱问候）',
+      FALSE_POSITIVE_DANCE: '人工排除：非冲突（跳舞/表演）',
+      OBSERVE: '继续人工观察'
+    };
+
+    $('#review-list').innerHTML = items.map(it => `
+      <div class="review-card">
+        <img src="${it.thumb_b64 || ''}" />
+        <div>
+          <div style="font-weight:700; font-size:14px;">
+            ${it.item_id} · ${it.source_type}
+            <span class="badge ${it.status === 'REVIEWED' ? 'green' : ''}" style="margin-left:8px;">
+              ${it.status === 'REVIEWED' ? '已人工复核' : '待人工复核'}
+            </span>
+          </div>
+          <div style="font-size:12px; color:var(--muted); margin:4px 0;">时间：${it.timestamp} | 文件：${it.filename} | 风险分：${(it.risk_score*100).toFixed(1)}% | 人数：${it.person_count}</div>
+          <div style="font-size:12.5px; color:#cbd5e1;">${it.reason}</div>
+          ${it.status === 'REVIEWED' ? `<div style="margin-top:6px; font-size:12.5px; color:#86efac;">复核结论：${decisionLabels[it.human_decision] || it.human_decision} ${it.reviewer_note ? '（备注：' + it.reviewer_note + '）' : ''}</div>` : ''}
+        </div>
+        <div class="review-actions">
+          <input type="text" id="note-${it.item_id}" placeholder="人工复核备注（可选）" value="${it.reviewer_note || ''}" />
+          <button class="btn warn" onclick="submitReview('${it.item_id}', 'CONFIRMED_CONFLICT')">人工确认：疑似冲突</button>
+          <button class="btn ok" onclick="submitReview('${it.item_id}', 'FALSE_POSITIVE_PLAYFUL')">排除：打闹 / 拥抱</button>
+          <button class="btn secondary" onclick="submitReview('${it.item_id}', 'FALSE_POSITIVE_DANCE')">排除：跳舞 / 表演</button>
+        </div>
+      </div>
+    `).join('');
+  } catch (e) {}
+}
+
+async function submitReview(itemId, decision) {
+  const note = document.getElementById('note-' + itemId)?.value || '';
+  await fetch('/api/review/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ item_id: itemId, decision, reviewer_note: note })
+  });
+  loadReviewQueue();
+}
+
+// Eval report
+async function loadEvalReport() {
+  const res = await (await fetch('/api/eval/report')).json();
+  if (!res.available) {
+    $('#eval-area').innerHTML = '<div class="placeholder">尚未生成自测报告，请先运行 evaluate.py</div>';
+    return;
+  }
+  const r = res.report;
+  const m = r.metrics;
+  const catNames = {
+    conflict: '激烈肢体冲突 (正样本)',
+    playful: '打闹嬉戏 (难负样本)',
+    hugging: '拥抱问候 (难负样本)',
+    dancing: '跳舞排练 (难负样本)',
+    performance: '舞台/武术表演 (难负样本)',
+    normal: '正常活动 (负样本)'
+  };
+  const rows = Object.entries(r.per_category).map(([cat, c]) => `
+    <tr>
+      <td>${catNames[cat] || cat}</td>
+      <td>${c.count}</td>
+      <td>${c.prompted_count}</td>
+      <td style="color:${cat==='conflict' ? (c.prompt_rate>=0.8?'var(--ok)':'var(--warn)') : (c.prompt_rate<=0.1?'var(--ok)':'var(--warn)')}"><strong>${(c.prompt_rate*100).toFixed(1)}%</strong></td>
+      <td>${(c.avg_risk_score*100).toFixed(1)}%</td>
+      <td>${c.avg_ms} ms</td>
+    </tr>
+  `).join('');
+
+  $('#eval-area').innerHTML = `
+    <div class="kpi-grid">
+      <div class="kpi"><div class="k">冲突事件召回率（目标 ≥80%）</div><div class="v ${m.conflict_recall>=0.8?'ok':'warn'}">${(m.conflict_recall*100).toFixed(1)}% (${m.conflict_tp}/${m.conflict_total})</div></div>
+      <div class="kpi"><div class="k">打闹/拥抱/跳舞/表演误报率（目标 ≤10%）</div><div class="v ${m.hard_negative_fpr<=0.1?'ok':'warn'}">${(m.hard_negative_fpr*100).toFixed(1)}% (${m.hard_negative_fp}/${m.hard_negative_total})</div></div>
+      <div class="kpi"><div class="k">平均 / 最大单图耗时（目标 ≤1000ms）</div><div class="v ok">${m.latency_mean_ms} / ${m.latency_max_ms} ms</div></div>
+      <div class="kpi"><div class="k">综合准确率 / F1</div><div class="v">${(m.accuracy*100).toFixed(1)}% / ${(m.f1_score*100).toFixed(1)}%</div></div>
+    </div>
+    <table style="margin-top:12px;">
+      <thead><tr><th>类别</th><th>样本数</th><th>触发提示数</th><th>触发率（召回/误报）</th><th>平均风险分</th><th>平均耗时</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div style="margin-top:16px; font-size:13px; color:#cbd5e1; line-height:1.7;">
+      <p><strong>数据集来源与许可证：</strong>${r.dataset_name}（全部图片来自 Wikimedia Commons 公开摄影作品，许可证为 CC-BY / CC-BY-SA / CC0 / Public Domain，逐图记录于 <code>dataset/MANIFEST.json</code>，零真实监控图片）。</p>
+      <p><strong>模型与开源许可证：</strong>① Ultralytics YOLO11n-pose（AGPL-3.0，多人检测与17点人体骨骼姿态，无身份识别）；② OpenCLIP ViT-B-32 / laion2b_s34b_b79k（MIT License，全局+局部双视角语义行为辨别）。</p>
+    </div>
+  `;
+}
+
+init();
+</script>
+</body>
+</html>

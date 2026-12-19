@@ -1,0 +1,727 @@
+{
+  "dataset_name": "Wikimedia Commons Open-Licensed Public Safety Interaction Benchmark",
+  "license_summary": "All images sourced from Wikimedia Commons under CC-BY / CC-BY-SA / CC0 / Public Domain licenses. Zero real surveillance/CCTV footage.",
+  "categories": {
+    "conflict": [
+      {
+        "filename": "conflict_01.jpg",
+        "rel_path": "conflict/conflict_01.jpg",
+        "category": "conflict",
+        "is_conflict_gt": true,
+        "person_count_yolo": 5,
+        "title": "File:US Navy 070713-N-8923M-006 Ultimate Fighting Championship (UFC) fighter Mike Pyle demonstrates wrestling techniques on Storekeeper Seaman Anthony Aguilar before a crowd of Sailors.jpg",
+        "license": "Public domain",
+        "artist": "U.S. Navy photo by Seaman Kevin T. Murray Jr.",
+        "source_page": "https://commons.wikimedia.org/wiki/File:US_Navy_070713-N-8923M-006_Ultimate_Fighting_Championship_(UFC)_fighter_Mike_Pyle_demonstrates_wrestling_techniques_on_Storekeeper_Seaman_Anthony_Aguilar_before_a_crowd_of_Sailors.jpg"
+      },
+      {
+        "filename": "conflict_04.jpg",
+        "rel_path": "conflict/conflict_04.jpg",
+        "category": "conflict",
+        "is_conflict_gt": true,
+        "person_count_yolo": 8,
+        "title": "File:AFRICANGAMES FINAL-80.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Chastitywhite",
+        "source_page": "https://commons.wikimedia.org/wiki/File:AFRICANGAMES_FINAL-80.jpg"
+      },
+      {
+        "filename": "conflict_05.jpg",
+        "rel_path": "conflict/conflict_05.jpg",
+        "category": "conflict",
+        "is_conflict_gt": true,
+        "person_count_yolo": 6,
+        "title": "File:Bristol marunde.jpg",
+        "license": "CC0",
+        "artist": "Chuckmarunde (talk) (Uploads)",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Bristol_marunde.jpg"
+      },
+      {
+        "filename": "conflict_06.jpg",
+        "rel_path": "conflict/conflict_06.jpg",
+        "category": "conflict",
+        "is_conflict_gt": true,
+        "person_count_yolo": 9,
+        "title": "File:BSD et ses coachs de MMA.jpg",
+        "license": "CC0",
+        "artist": "Gowdu59",
+        "source_page": "https://commons.wikimedia.org/wiki/File:BSD_et_ses_coachs_de_MMA.jpg"
+      },
+      {
+        "filename": "conflict_07.jpg",
+        "rel_path": "conflict/conflict_07.jpg",
+        "category": "conflict",
+        "is_conflict_gt": true,
+        "person_count_yolo": 3,
+        "title": "File:Buckley MMA Fight Night (863862).jpg",
+        "license": "Public domain",
+        "artist": "U.S. Air Force photo by Airman 1st Class Riley Johnson",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Buckley_MMA_Fight_Night_(863862).jpg"
+      },
+      {
+        "filename": "conflict_08.jpg",
+        "rel_path": "conflict/conflict_08.jpg",
+        "category": "conflict",
+        "is_conflict_gt": true,
+        "person_count_yolo": 3,
+        "title": "File:Buckley MMA Fight Night (863867).jpg",
+        "license": "Public domain",
+        "artist": "U.S. Air Force photo by Airman 1st Class Riley Johnson",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Buckley_MMA_Fight_Night_(863867).jpg"
+      },
+      {
+        "filename": "conflict_09.jpg",
+        "rel_path": "conflict/conflict_09.jpg",
+        "category": "conflict",
+        "is_conflict_gt": true,
+        "person_count_yolo": 4,
+        "title": "File:Buckley MMA Fight Night (863873).jpg",
+        "license": "Public domain",
+        "artist": "U.S. Air Force photo by Airman 1st Class Riley Johnson",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Buckley_MMA_Fight_Night_(863873).jpg"
+      },
+      {
+        "filename": "conflict_10.jpg",
+        "rel_path": "conflict/conflict_10.jpg",
+        "category": "conflict",
+        "is_conflict_gt": true,
+        "person_count_yolo": 3,
+        "title": "File:Buckley MMA Fight Night (863907).jpg",
+        "license": "Public domain",
+        "artist": "U.S. Air Force photo by Airman 1st Class Phillip Houk",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Buckley_MMA_Fight_Night_(863907).jpg"
+      },
+      {
+        "filename": "conflict_11.jpg",
+        "rel_path": "conflict/conflict_11.jpg",
+        "category": "conflict",
+        "is_conflict_gt": true,
+        "person_count_yolo": 8,
+        "title": "File:Buckley MMA Fight Night (863908).jpg",
+        "license": "Public domain",
+        "artist": "U.S. Air Force photo by Airman 1st Class Phillip Houk",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Buckley_MMA_Fight_Night_(863908).jpg"
+      },
+      {
+        "filename": "conflict_12.jpg",
+        "rel_path": "conflict/conflict_12.jpg",
+        "category": "conflict",
+        "is_conflict_gt": true,
+        "person_count_yolo": 6,
+        "title": "File:Buckley MMA fight night (866242).jpg",
+        "license": "Public domain",
+        "artist": "U.S. Air Force photo by Airman 1st Class Riley Johnson",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Buckley_MMA_fight_night_(866242).jpg"
+      },
+      {
+        "filename": "conflict_13.jpg",
+        "rel_path": "conflict/conflict_13.jpg",
+        "category": "conflict",
+        "is_conflict_gt": true,
+        "person_count_yolo": 3,
+        "title": "File:Buckley MMA fight night (866243).jpg",
+        "license": "Public domain",
+        "artist": "U.S. Air Force photo by Airman 1st Class Riley Johnson",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Buckley_MMA_fight_night_(866243).jpg"
+      },
+      {
+        "filename": "conflict_14.jpg",
+        "rel_path": "conflict/conflict_14.jpg",
+        "category": "conflict",
+        "is_conflict_gt": true,
+        "person_count_yolo": 4,
+        "title": "File:Bunyod jw.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "AndrewKag",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Bunyod_jw.jpg"
+      }
+    ],
+    "playful": [
+      {
+        "filename": "playful_01.jpg",
+        "rel_path": "playful/playful_01.jpg",
+        "category": "playful",
+        "is_conflict_gt": false,
+        "person_count_yolo": 7,
+        "title": "File:2010 01 23 pillowfight berlin 2.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Mikael Korpela",
+        "source_page": "https://commons.wikimedia.org/wiki/File:2010_01_23_pillowfight_berlin_2.jpg"
+      },
+      {
+        "filename": "playful_02.jpg",
+        "rel_path": "playful/playful_02.jpg",
+        "category": "playful",
+        "is_conflict_gt": false,
+        "person_count_yolo": 6,
+        "title": "File:Művelődésügyi Minisztérium 2. sz. Fiúnevelő Intézetének folyosója. Fortepan 89537.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "FOTO:Fortepan — ID 89537: Adományozó/Donor: Urbán Tamás.",
+        "source_page": "https://commons.wikimedia.org/wiki/File:M%C5%B1vel%C5%91d%C3%A9s%C3%BCgyi_Miniszt%C3%A9rium_2._sz._Fi%C3%BAnevel%C5%91_Int%C3%A9zet%C3%A9nek_folyos%C3%B3ja._Fortepan_89537.jpg"
+      },
+      {
+        "filename": "playful_03.jpg",
+        "rel_path": "playful/playful_03.jpg",
+        "category": "playful",
+        "is_conflict_gt": false,
+        "person_count_yolo": 2,
+        "title": "File:Grate Pillow Fight.jpg",
+        "license": "CC BY 2.0",
+        "artist": "Capture Queen",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Grate_Pillow_Fight.jpg"
+      },
+      {
+        "filename": "playful_04.jpg",
+        "rel_path": "playful/playful_04.jpg",
+        "category": "playful",
+        "is_conflict_gt": false,
+        "person_count_yolo": 5,
+        "title": "File:Guerra de Almohadas en el Planetario 1.JPG",
+        "license": "CC BY-SA 3.0",
+        "artist": "No machine-readable author provided. Fajro assumed (based on copyright claims).",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Guerra_de_Almohadas_en_el_Planetario_1.JPG"
+      },
+      {
+        "filename": "playful_05.jpg",
+        "rel_path": "playful/playful_05.jpg",
+        "category": "playful",
+        "is_conflict_gt": false,
+        "person_count_yolo": 6,
+        "title": "File:Guerra de Almohadas en el Planetario 2.JPG",
+        "license": "CC BY-SA 3.0",
+        "artist": "No machine-readable author provided. Fajro assumed (based on copyright claims).",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Guerra_de_Almohadas_en_el_Planetario_2.JPG"
+      },
+      {
+        "filename": "playful_06.jpg",
+        "rel_path": "playful/playful_06.jpg",
+        "category": "playful",
+        "is_conflict_gt": false,
+        "person_count_yolo": 4,
+        "title": "File:Guerra de Almohadas en el Planetario 3.JPG",
+        "license": "CC BY-SA 3.0",
+        "artist": "No machine-readable author provided. Fajro assumed (based on copyright claims).",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Guerra_de_Almohadas_en_el_Planetario_3.JPG"
+      },
+      {
+        "filename": "playful_07.jpg",
+        "rel_path": "playful/playful_07.jpg",
+        "category": "playful",
+        "is_conflict_gt": false,
+        "person_count_yolo": 8,
+        "title": "File:Guerra de Almohadas en el Planetario.JPG",
+        "license": "CC BY-SA 3.0",
+        "artist": "No machine-readable author provided. Fajro assumed (based on copyright claims).",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Guerra_de_Almohadas_en_el_Planetario.JPG"
+      },
+      {
+        "filename": "playful_08.jpg",
+        "rel_path": "playful/playful_08.jpg",
+        "category": "playful",
+        "is_conflict_gt": false,
+        "person_count_yolo": 12,
+        "title": "File:Guerra+de+almohadas+Palermo+III.jpg",
+        "license": "CC BY 3.0",
+        "artist": "Elemaki",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Guerra%2Bde%2Balmohadas%2BPalermo%2BIII.jpg"
+      }
+    ],
+    "hugging": [
+      {
+        "filename": "hugging_01.jpg",
+        "rel_path": "hugging/hugging_01.jpg",
+        "category": "hugging",
+        "is_conflict_gt": false,
+        "person_count_yolo": 6,
+        "title": "File:Ambassador Shefali Razdan Duggal hosts the U.S. Mission the Netherlands 2024 Holiday Reception and Farewell in The Hague on 11 December 2024 - 2024AMB-holiday-reception (54201719771).jpg",
+        "license": "Public domain",
+        "artist": "U.S. Embassy The Hague",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Ambassador_Shefali_Razdan_Duggal_hosts_the_U.S._Mission_the_Netherlands_2024_Holiday_Reception_and_Farewell_in_The_Hague_on_11_December_2024_-_2024AMB-holiday-reception_(54201719771).jpg"
+      },
+      {
+        "filename": "hugging_02.jpg",
+        "rel_path": "hugging/hugging_02.jpg",
+        "category": "hugging",
+        "is_conflict_gt": false,
+        "person_count_yolo": 4,
+        "title": "File:Ambassador Shefali Razdan Duggal hosts the U.S. Mission the Netherlands 2024 Holiday Reception and Farewell in The Hague on 11 December 2024 - 2024AMB-holiday-reception (54201720426).jpg",
+        "license": "Public domain",
+        "artist": "U.S. Embassy The Hague",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Ambassador_Shefali_Razdan_Duggal_hosts_the_U.S._Mission_the_Netherlands_2024_Holiday_Reception_and_Farewell_in_The_Hague_on_11_December_2024_-_2024AMB-holiday-reception_(54201720426).jpg"
+      },
+      {
+        "filename": "hugging_03.jpg",
+        "rel_path": "hugging/hugging_03.jpg",
+        "category": "hugging",
+        "is_conflict_gt": false,
+        "person_count_yolo": 6,
+        "title": "File:Ambassador Shefali Razdan Duggal hosts the U.S. Mission the Netherlands 2024 Holiday Reception and Farewell in The Hague on 11 December 2024 - 2024AMB-holiday-reception (54201720716).jpg",
+        "license": "Public domain",
+        "artist": "U.S. Embassy The Hague",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Ambassador_Shefali_Razdan_Duggal_hosts_the_U.S._Mission_the_Netherlands_2024_Holiday_Reception_and_Farewell_in_The_Hague_on_11_December_2024_-_2024AMB-holiday-reception_(54201720716).jpg"
+      },
+      {
+        "filename": "hugging_04.jpg",
+        "rel_path": "hugging/hugging_04.jpg",
+        "category": "hugging",
+        "is_conflict_gt": false,
+        "person_count_yolo": 8,
+        "title": "File:Ambassador Shefali Razdan Duggal hosts the U.S. Mission the Netherlands 2024 Holiday Reception and Farewell in The Hague on 11 December 2024 - 2024AMB-holiday-reception (54201721036).jpg",
+        "license": "Public domain",
+        "artist": "U.S. Embassy The Hague",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Ambassador_Shefali_Razdan_Duggal_hosts_the_U.S._Mission_the_Netherlands_2024_Holiday_Reception_and_Farewell_in_The_Hague_on_11_December_2024_-_2024AMB-holiday-reception_(54201721036).jpg"
+      },
+      {
+        "filename": "hugging_05.jpg",
+        "rel_path": "hugging/hugging_05.jpg",
+        "category": "hugging",
+        "is_conflict_gt": false,
+        "person_count_yolo": 5,
+        "title": "File:Ambassador Shefali Razdan Duggal hosts the U.S. Mission the Netherlands 2024 Holiday Reception and Farewell in The Hague on 11 December 2024 - 2024AMB-holiday-reception (54201721521).jpg",
+        "license": "Public domain",
+        "artist": "U.S. Embassy The Hague",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Ambassador_Shefali_Razdan_Duggal_hosts_the_U.S._Mission_the_Netherlands_2024_Holiday_Reception_and_Farewell_in_The_Hague_on_11_December_2024_-_2024AMB-holiday-reception_(54201721521).jpg"
+      },
+      {
+        "filename": "hugging_06.jpg",
+        "rel_path": "hugging/hugging_06.jpg",
+        "category": "hugging",
+        "is_conflict_gt": false,
+        "person_count_yolo": 5,
+        "title": "File:Ambassador Shefali Razdan Duggal hosts the U.S. Mission the Netherlands 2024 Holiday Reception and Farewell in The Hague on 11 December 2024 - 2024AMB-holiday-reception (54201722316).jpg",
+        "license": "Public domain",
+        "artist": "U.S. Embassy The Hague",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Ambassador_Shefali_Razdan_Duggal_hosts_the_U.S._Mission_the_Netherlands_2024_Holiday_Reception_and_Farewell_in_The_Hague_on_11_December_2024_-_2024AMB-holiday-reception_(54201722316).jpg"
+      },
+      {
+        "filename": "hugging_07.jpg",
+        "rel_path": "hugging/hugging_07.jpg",
+        "category": "hugging",
+        "is_conflict_gt": false,
+        "person_count_yolo": 4,
+        "title": "File:Ambassador Shefali Razdan Duggal hosts the U.S. Mission the Netherlands 2024 Holiday Reception and Farewell in The Hague on 11 December 2024 - 2024AMB-holiday-reception (54201723756).jpg",
+        "license": "Public domain",
+        "artist": "U.S. Embassy The Hague",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Ambassador_Shefali_Razdan_Duggal_hosts_the_U.S._Mission_the_Netherlands_2024_Holiday_Reception_and_Farewell_in_The_Hague_on_11_December_2024_-_2024AMB-holiday-reception_(54201723756).jpg"
+      },
+      {
+        "filename": "hugging_08.jpg",
+        "rel_path": "hugging/hugging_08.jpg",
+        "category": "hugging",
+        "is_conflict_gt": false,
+        "person_count_yolo": 7,
+        "title": "File:Ambassador Shefali Razdan Duggal hosts the U.S. Mission the Netherlands 2024 Holiday Reception and Farewell in The Hague on 11 December 2024 - 2024AMB-holiday-reception (54201724041).jpg",
+        "license": "Public domain",
+        "artist": "U.S. Embassy The Hague",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Ambassador_Shefali_Razdan_Duggal_hosts_the_U.S._Mission_the_Netherlands_2024_Holiday_Reception_and_Farewell_in_The_Hague_on_11_December_2024_-_2024AMB-holiday-reception_(54201724041).jpg"
+      }
+    ],
+    "dancing": [
+      {
+        "filename": "dancing_01.jpg",
+        "rel_path": "dancing/dancing_01.jpg",
+        "category": "dancing",
+        "is_conflict_gt": false,
+        "person_count_yolo": 14,
+        "title": "File:12.23 總統出席「第14屆 COLLEGE HIGH 全國制霸活動」街舞高峰會 (45517003745).jpg",
+        "license": "CC BY 2.0",
+        "artist": "總統府",
+        "source_page": "https://commons.wikimedia.org/wiki/File:12.23_%E7%B8%BD%E7%B5%B1%E5%87%BA%E5%B8%AD%E3%80%8C%E7%AC%AC14%E5%B1%86_COLLEGE_HIGH_%E5%85%A8%E5%9C%8B%E5%88%B6%E9%9C%B8%E6%B4%BB%E5%8B%95%E3%80%8D%E8%A1%97%E8%88%9E%E9%AB%98%E5%B3%B0%E6%9C%83_(45517003745).jpg"
+      },
+      {
+        "filename": "dancing_02.jpg",
+        "rel_path": "dancing/dancing_02.jpg",
+        "category": "dancing",
+        "is_conflict_gt": false,
+        "person_count_yolo": 11,
+        "title": "File:12.23 總統出席「第14屆 COLLEGE HIGH 全國制霸活動」街舞高峰會 (45517003985).jpg",
+        "license": "CC BY 2.0",
+        "artist": "總統府",
+        "source_page": "https://commons.wikimedia.org/wiki/File:12.23_%E7%B8%BD%E7%B5%B1%E5%87%BA%E5%B8%AD%E3%80%8C%E7%AC%AC14%E5%B1%86_COLLEGE_HIGH_%E5%85%A8%E5%9C%8B%E5%88%B6%E9%9C%B8%E6%B4%BB%E5%8B%95%E3%80%8D%E8%A1%97%E8%88%9E%E9%AB%98%E5%B3%B0%E6%9C%83_(45517003985).jpg"
+      },
+      {
+        "filename": "dancing_03.jpg",
+        "rel_path": "dancing/dancing_03.jpg",
+        "category": "dancing",
+        "is_conflict_gt": false,
+        "person_count_yolo": 9,
+        "title": "File:12.23 總統出席「第14屆 COLLEGE HIGH 全國制霸活動」街舞高峰會 (45706697494).jpg",
+        "license": "CC BY 2.0",
+        "artist": "總統府",
+        "source_page": "https://commons.wikimedia.org/wiki/File:12.23_%E7%B8%BD%E7%B5%B1%E5%87%BA%E5%B8%AD%E3%80%8C%E7%AC%AC14%E5%B1%86_COLLEGE_HIGH_%E5%85%A8%E5%9C%8B%E5%88%B6%E9%9C%B8%E6%B4%BB%E5%8B%95%E3%80%8D%E8%A1%97%E8%88%9E%E9%AB%98%E5%B3%B0%E6%9C%83_(45706697494).jpg"
+      },
+      {
+        "filename": "dancing_04.jpg",
+        "rel_path": "dancing/dancing_04.jpg",
+        "category": "dancing",
+        "is_conflict_gt": false,
+        "person_count_yolo": 4,
+        "title": "File:120843472 d038efd8ab o.jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Tashiya Mirando from Sheffield, United Kingdom",
+        "source_page": "https://commons.wikimedia.org/wiki/File:120843472_d038efd8ab_o.jpg"
+      },
+      {
+        "filename": "dancing_05.jpg",
+        "rel_path": "dancing/dancing_05.jpg",
+        "category": "dancing",
+        "is_conflict_gt": false,
+        "person_count_yolo": 2,
+        "title": "File:184341402 07edebfea9 o.jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Carina from Windsor, CA, USA",
+        "source_page": "https://commons.wikimedia.org/wiki/File:184341402_07edebfea9_o.jpg"
+      },
+      {
+        "filename": "dancing_06.jpg",
+        "rel_path": "dancing/dancing_06.jpg",
+        "category": "dancing",
+        "is_conflict_gt": false,
+        "person_count_yolo": 6,
+        "title": "File:Street dance meisterschaft killbill philipp von ostau.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Philipp von Ostau",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Street_dance_meisterschaft_killbill_philipp_von_ostau.jpg"
+      },
+      {
+        "filename": "dancing_07.jpg",
+        "rel_path": "dancing/dancing_07.jpg",
+        "category": "dancing",
+        "is_conflict_gt": false,
+        "person_count_yolo": 8,
+        "title": "File:4431 Minsk May 2019.jpg",
+        "license": "CC0",
+        "artist": "Rakoon",
+        "source_page": "https://commons.wikimedia.org/wiki/File:4431_Minsk_May_2019.jpg"
+      },
+      {
+        "filename": "dancing_08.jpg",
+        "rel_path": "dancing/dancing_08.jpg",
+        "category": "dancing",
+        "is_conflict_gt": false,
+        "person_count_yolo": 3,
+        "title": "File:African dance on street.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "K2Prince",
+        "source_page": "https://commons.wikimedia.org/wiki/File:African_dance_on_street.jpg"
+      }
+    ],
+    "performance": [
+      {
+        "filename": "performance_01.jpg",
+        "rel_path": "performance/performance_01.jpg",
+        "category": "performance",
+        "is_conflict_gt": false,
+        "person_count_yolo": 2,
+        "title": "File:10th all china games Dao 400.jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Photo from Wushu One Family",
+        "source_page": "https://commons.wikimedia.org/wiki/File:10th_all_china_games_Dao_400.jpg"
+      },
+      {
+        "filename": "performance_02.jpg",
+        "rel_path": "performance/performance_02.jpg",
+        "category": "performance",
+        "is_conflict_gt": false,
+        "person_count_yolo": 4,
+        "title": "File:10th all china games Gun 931.jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Photo from Wushu One Family",
+        "source_page": "https://commons.wikimedia.org/wiki/File:10th_all_china_games_Gun_931.jpg"
+      },
+      {
+        "filename": "performance_03.jpg",
+        "rel_path": "performance/performance_03.jpg",
+        "category": "performance",
+        "is_conflict_gt": false,
+        "person_count_yolo": 8,
+        "title": "File:10th all china games Jian pair 406 cropped.jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Wushu One Family",
+        "source_page": "https://commons.wikimedia.org/wiki/File:10th_all_china_games_Jian_pair_406_cropped.jpg"
+      },
+      {
+        "filename": "performance_04.jpg",
+        "rel_path": "performance/performance_04.jpg",
+        "category": "performance",
+        "is_conflict_gt": false,
+        "person_count_yolo": 5,
+        "title": "File:10th all china games Jian pair 406.jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Photo from Wushu One Family,",
+        "source_page": "https://commons.wikimedia.org/wiki/File:10th_all_china_games_Jian_pair_406.jpg"
+      },
+      {
+        "filename": "performance_05.jpg",
+        "rel_path": "performance/performance_05.jpg",
+        "category": "performance",
+        "is_conflict_gt": false,
+        "person_count_yolo": 5,
+        "title": "File:10th all china games Nangun 1643.jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Photo from Wushu One Family",
+        "source_page": "https://commons.wikimedia.org/wiki/File:10th_all_china_games_Nangun_1643.jpg"
+      },
+      {
+        "filename": "performance_06.jpg",
+        "rel_path": "performance/performance_06.jpg",
+        "category": "performance",
+        "is_conflict_gt": false,
+        "person_count_yolo": 6,
+        "title": "File:10th all china games Qiang 928.jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Photo from Wushu One Family",
+        "source_page": "https://commons.wikimedia.org/wiki/File:10th_all_china_games_Qiang_928.jpg"
+      },
+      {
+        "filename": "performance_07.jpg",
+        "rel_path": "performance/performance_07.jpg",
+        "category": "performance",
+        "is_conflict_gt": false,
+        "person_count_yolo": 6,
+        "title": "File:20091004 Kung Fu Corner, Kowloon Park 1051 6945.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "source_page": "https://commons.wikimedia.org/wiki/File:20091004_Kung_Fu_Corner,_Kowloon_Park_1051_6945.jpg"
+      },
+      {
+        "filename": "performance_08.jpg",
+        "rel_path": "performance/performance_08.jpg",
+        "category": "performance",
+        "is_conflict_gt": false,
+        "person_count_yolo": 6,
+        "title": "File:20091004 Kung Fu Corner, Kowloon Park 1052 6946.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "source_page": "https://commons.wikimedia.org/wiki/File:20091004_Kung_Fu_Corner,_Kowloon_Park_1052_6946.jpg"
+      }
+    ],
+    "normal": [
+      {
+        "filename": "normal_01.jpg",
+        "rel_path": "normal/normal_01.jpg",
+        "category": "normal",
+        "is_conflict_gt": false,
+        "person_count_yolo": 6,
+        "title": "File:'By @ibneAzhar'-Roshnai Gate-Old Walled City Lahore-Pakistan (23).JPG",
+        "license": "CC BY-SA 3.0",
+        "artist": "Ibnazhar",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%27By_@ibneAzhar%27-Roshnai_Gate-Old_Walled_City_Lahore-Pakistan_(23).JPG"
+      },
+      {
+        "filename": "normal_02.jpg",
+        "rel_path": "normal/normal_02.jpg",
+        "category": "normal",
+        "is_conflict_gt": false,
+        "person_count_yolo": 8,
+        "title": "File:2022-10-22 Der Turm der Marktkirche von Hannover, Blickachse Steintorstraße.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Bernd Schwabe in Hannover",
+        "source_page": "https://commons.wikimedia.org/wiki/File:2022-10-22_Der_Turm_der_Marktkirche_von_Hannover,_Blickachse_Steintorstra%C3%9Fe.jpg"
+      },
+      {
+        "filename": "normal_03.jpg",
+        "rel_path": "normal/normal_03.jpg",
+        "category": "normal",
+        "is_conflict_gt": false,
+        "person_count_yolo": 5,
+        "title": "File:2024-07-20 Blick durch Große Packhofstrasse.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Bernd Schwabe in Hannover",
+        "source_page": "https://commons.wikimedia.org/wiki/File:2024-07-20_Blick_durch_Gro%C3%9Fe_Packhofstrasse.jpg"
+      },
+      {
+        "filename": "normal_04.jpg",
+        "rel_path": "normal/normal_04.jpg",
+        "category": "normal",
+        "is_conflict_gt": false,
+        "person_count_yolo": 2,
+        "title": "File:500px photo (53768844).jpeg",
+        "license": "CC BY 3.0",
+        "artist": "Raphael Estupinham Araújo",
+        "source_page": "https://commons.wikimedia.org/wiki/File:500px_photo_(53768844).jpeg"
+      },
+      {
+        "filename": "normal_05.jpg",
+        "rel_path": "normal/normal_05.jpg",
+        "category": "normal",
+        "is_conflict_gt": false,
+        "person_count_yolo": 2,
+        "title": "File:A decorated Central Railway Station, 1901 (3082922871).jpg",
+        "license": "CC BY 2.0",
+        "artist": "Photographic Collection from Australia",
+        "source_page": "https://commons.wikimedia.org/wiki/File:A_decorated_Central_Railway_Station,_1901_(3082922871).jpg"
+      },
+      {
+        "filename": "normal_06.jpg",
+        "rel_path": "normal/normal_06.jpg",
+        "category": "normal",
+        "is_conflict_gt": false,
+        "person_count_yolo": 2,
+        "title": "File:A Man and a Woman-2.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Visitor7",
+        "source_page": "https://commons.wikimedia.org/wiki/File:A_Man_and_a_Woman-2.jpg"
+      },
+      {
+        "filename": "normal_07.jpg",
+        "rel_path": "normal/normal_07.jpg",
+        "category": "normal",
+        "is_conflict_gt": false,
+        "person_count_yolo": 8,
+        "title": "File:652nd enjoys the show (6021812).jpg",
+        "license": "Public domain",
+        "artist": "U.S. Army Reserve photo by Master Sgt. Ryan Matson",
+        "source_page": "https://commons.wikimedia.org/wiki/File:652nd_enjoys_the_show_(6021812).jpg"
+      },
+      {
+        "filename": "normal_08.jpg",
+        "rel_path": "normal/normal_08.jpg",
+        "category": "normal",
+        "is_conflict_gt": false,
+        "person_count_yolo": 14,
+        "title": "File:652nd enjoys the show2 (6021826).jpg",
+        "license": "Public domain",
+        "artist": "U.S. Army Reserve photo by Master Sgt. Ryan Matson",
+        "source_page": "https://commons.wikimedia.org/wiki/File:652nd_enjoys_the_show2_(6021826).jpg"
+      }
+    ]
+  },
+  "sequence_demo": [
+    {
+      "frame_index": 0,
+      "filename": "frame_001.jpg",
+      "source_category": "normal",
+      "is_conflict_gt": false,
+      "title": "File:'By @ibneAzhar'-Roshnai Gate-Old Walled City Lahore-Pakistan (23).JPG",
+      "license": "CC BY-SA 3.0",
+      "source_page": "https://commons.wikimedia.org/wiki/File:%27By_@ibneAzhar%27-Roshnai_Gate-Old_Walled_City_Lahore-Pakistan_(23).JPG"
+    },
+    {
+      "frame_index": 1,
+      "filename": "frame_002.jpg",
+      "source_category": "normal",
+      "is_conflict_gt": false,
+      "title": "File:2022-10-22 Der Turm der Marktkirche von Hannover, Blickachse Steintorstraße.jpg",
+      "license": "CC BY-SA 4.0",
+      "source_page": "https://commons.wikimedia.org/wiki/File:2022-10-22_Der_Turm_der_Marktkirche_von_Hannover,_Blickachse_Steintorstra%C3%9Fe.jpg"
+    },
+    {
+      "frame_index": 2,
+      "filename": "frame_003.jpg",
+      "source_category": "normal",
+      "is_conflict_gt": false,
+      "title": "File:2024-07-20 Blick durch Große Packhofstrasse.jpg",
+      "license": "CC BY-SA 4.0",
+      "source_page": "https://commons.wikimedia.org/wiki/File:2024-07-20_Blick_durch_Gro%C3%9Fe_Packhofstrasse.jpg"
+    },
+    {
+      "frame_index": 3,
+      "filename": "frame_004.jpg",
+      "source_category": "normal",
+      "is_conflict_gt": false,
+      "title": "File:500px photo (53768844).jpeg",
+      "license": "CC BY 3.0",
+      "source_page": "https://commons.wikimedia.org/wiki/File:500px_photo_(53768844).jpeg"
+    },
+    {
+      "frame_index": 4,
+      "filename": "frame_005.jpg",
+      "source_category": "normal",
+      "is_conflict_gt": false,
+      "title": "File:A decorated Central Railway Station, 1901 (3082922871).jpg",
+      "license": "CC BY 2.0",
+      "source_page": "https://commons.wikimedia.org/wiki/File:A_decorated_Central_Railway_Station,_1901_(3082922871).jpg"
+    },
+    {
+      "frame_index": 5,
+      "filename": "frame_006.jpg",
+      "source_category": "conflict",
+      "is_conflict_gt": true,
+      "title": "File:US Navy 070713-N-8923M-006 Ultimate Fighting Championship (UFC) fighter Mike Pyle demonstrates wrestling techniques on Storekeeper Seaman Anthony Aguilar before a crowd of Sailors.jpg",
+      "license": "Public domain",
+      "source_page": "https://commons.wikimedia.org/wiki/File:US_Navy_070713-N-8923M-006_Ultimate_Fighting_Championship_(UFC)_fighter_Mike_Pyle_demonstrates_wrestling_techniques_on_Storekeeper_Seaman_Anthony_Aguilar_before_a_crowd_of_Sailors.jpg"
+    },
+    {
+      "frame_index": 6,
+      "filename": "frame_007.jpg",
+      "source_category": "conflict",
+      "is_conflict_gt": true,
+      "title": "File:AFRICANGAMES FINAL-80.jpg",
+      "license": "CC BY-SA 4.0",
+      "source_page": "https://commons.wikimedia.org/wiki/File:AFRICANGAMES_FINAL-80.jpg"
+    },
+    {
+      "frame_index": 7,
+      "filename": "frame_008.jpg",
+      "source_category": "conflict",
+      "is_conflict_gt": true,
+      "title": "File:Bristol marunde.jpg",
+      "license": "CC0",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Bristol_marunde.jpg"
+    },
+    {
+      "frame_index": 8,
+      "filename": "frame_009.jpg",
+      "source_category": "normal",
+      "is_conflict_gt": false,
+      "title": "File:A Man and a Woman-2.jpg",
+      "license": "CC BY-SA 3.0",
+      "source_page": "https://commons.wikimedia.org/wiki/File:A_Man_and_a_Woman-2.jpg"
+    },
+    {
+      "frame_index": 9,
+      "filename": "frame_010.jpg",
+      "source_category": "normal",
+      "is_conflict_gt": false,
+      "title": "File:652nd enjoys the show (6021812).jpg",
+      "license": "Public domain",
+      "source_page": "https://commons.wikimedia.org/wiki/File:652nd_enjoys_the_show_(6021812).jpg"
+    },
+    {
+      "frame_index": 10,
+      "filename": "frame_011.jpg",
+      "source_category": "normal",
+      "is_conflict_gt": false,
+      "title": "File:652nd enjoys the show2 (6021826).jpg",
+      "license": "Public domain",
+      "source_page": "https://commons.wikimedia.org/wiki/File:652nd_enjoys_the_show2_(6021826).jpg"
+    },
+    {
+      "frame_index": 11,
+      "filename": "frame_012.jpg",
+      "source_category": "hugging",
+      "is_conflict_gt": false,
+      "title": "File:Ambassador Shefali Razdan Duggal hosts the U.S. Mission the Netherlands 2024 Holiday Reception and Farewell in The Hague on 11 December 2024 - 2024AMB-holiday-reception (54201719771).jpg",
+      "license": "Public domain",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Ambassador_Shefali_Razdan_Duggal_hosts_the_U.S._Mission_the_Netherlands_2024_Holiday_Reception_and_Farewell_in_The_Hague_on_11_December_2024_-_2024AMB-holiday-reception_(54201719771).jpg"
+    },
+    {
+      "frame_index": 12,
+      "filename": "frame_013.jpg",
+      "source_category": "hugging",
+      "is_conflict_gt": false,
+      "title": "File:Ambassador Shefali Razdan Duggal hosts the U.S. Mission the Netherlands 2024 Holiday Reception and Farewell in The Hague on 11 December 2024 - 2024AMB-holiday-reception (54201720426).jpg",
+      "license": "Public domain",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Ambassador_Shefali_Razdan_Duggal_hosts_the_U.S._Mission_the_Netherlands_2024_Holiday_Reception_and_Farewell_in_The_Hague_on_11_December_2024_-_2024AMB-holiday-reception_(54201720426).jpg"
+    },
+    {
+      "frame_index": 13,
+      "filename": "frame_014.jpg",
+      "source_category": "hugging",
+      "is_conflict_gt": false,
+      "title": "File:Ambassador Shefali Razdan Duggal hosts the U.S. Mission the Netherlands 2024 Holiday Reception and Farewell in The Hague on 11 December 2024 - 2024AMB-holiday-reception (54201720716).jpg",
+      "license": "Public domain",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Ambassador_Shefali_Razdan_Duggal_hosts_the_U.S._Mission_the_Netherlands_2024_Holiday_Reception_and_Farewell_in_The_Hague_on_11_December_2024_-_2024AMB-holiday-reception_(54201720716).jpg"
+    },
+    {
+      "frame_index": 14,
+      "filename": "frame_015.jpg",
+      "source_category": "hugging",
+      "is_conflict_gt": false,
+      "title": "File:Ambassador Shefali Razdan Duggal hosts the U.S. Mission the Netherlands 2024 Holiday Reception and Farewell in The Hague on 11 December 2024 - 2024AMB-holiday-reception (54201721036).jpg",
+      "license": "Public domain",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Ambassador_Shefali_Razdan_Duggal_hosts_the_U.S._Mission_the_Netherlands_2024_Holiday_Reception_and_Farewell_in_The_Hague_on_11_December_2024_-_2024AMB-holiday-reception_(54201721036).jpg"
+    }
+  ]
+}
